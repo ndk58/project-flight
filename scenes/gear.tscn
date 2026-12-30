@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Rubber"]
+albedo_color = Color(0.055, 0.075, 0.11, 1)
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.75, 0.8, 0.85, 1)
+
+[sub_resource type="CylinderMesh" id="Strut"]
+material = SubResource("Metal")
+top_radius = 0.075
+bottom_radius = 0.075
+height = 1.55
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Wheel"]
+material = SubResource("Rubber")
+top_radius = 0.32
+bottom_radius = 0.32
+height = 0.23
+radial_segments = 12
+
+[node name="Gear" type="Node3D"]
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-1.45, -0.855, 0.05)
+mesh = SubResource("Strut")
+
+[node name="Tire" type="MeshInstance3D" parent="Left"]
+position = Vector3(0, -0.775, 0)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("Wheel")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(1.45, -0.855, 0.05)
+mesh = SubResource("Strut")
+
+[node name="Tire" type="MeshInstance3D" parent="Right"]
+position = Vector3(0, -0.775, 0)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("Wheel")
+
+[node name="Nose" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.855, -1.85)
+mesh = SubResource("Strut")
+
+[node name="Tire" type="MeshInstance3D" parent="Nose"]
+position = Vector3(0, -0.775, 0)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("Wheel")

@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/grass.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="Grass"]
+shader = ExtResource("1")
+
+[sub_resource type="PlaneMesh" id="Plane"]
+size = Vector2(14000, 14000)
+material = SubResource("Grass")
+
+[sub_resource type="WorldBoundaryShape3D" id="Floor"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Blue"]
+ground_horizon_color = Color(0.79, 0.91, 1, 1)
+ground_bottom_color = Color(0.64, 0.82, 0.95, 1)
+sky_top_color = Color(0.12, 0.48, 0.91, 1)
+sky_horizon_color = Color(0.79, 0.91, 1, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Blue")
+
+[sub_resource type="Environment" id="Day"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.83, 0.9, 1, 1)
+ambient_light_energy = 0.35
+fog_enabled = true
+fog_light_color = Color(0.79, 0.91, 1, 1)
+fog_light_energy = 0.85
+fog_density = 0.00055
+fog_sky_affect = 0.0
+
+[node name="Field" type="Node3D"]
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("Day")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-1.05, 0.66, 0)
+light_energy = 0.67
+shadow_enabled = true
+directional_shadow_max_distance = 245.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("Plane")
+cast_shadow = 0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Floor")

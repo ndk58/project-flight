@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://hs8vlodcvnfl"]
+
+[ext_resource type="PackedScene" path="res://scenes/airplane.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/field.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/game.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/city.tscn" id="5"]
+
+[ext_resource type="PackedScene" path="res://scenes/airport.tscn" id="6"]
+
+[node name="ProjectFlight" type="Node3D"]
+script = ExtResource("4")
+
+[node name="Field" parent="." instance=ExtResource("2")]
+
+[node name="City" parent="." instance=ExtResource("5")]
+position = Vector3(0, 0, -490)
+
+[node name="Airport" parent="." instance=ExtResource("6")]
+position = Vector3(450, 0, -490)
+
+[node name="Airplane" parent="." instance=ExtResource("1")]
+position = Vector3(450, 1.95, -190)
+
+[node name="Camera" type="Camera3D" parent="."]
+near = 0.8
+far = 6500.0
+fov = 65.0
+
+[node name="HUD" parent="." instance=ExtResource("3")]
